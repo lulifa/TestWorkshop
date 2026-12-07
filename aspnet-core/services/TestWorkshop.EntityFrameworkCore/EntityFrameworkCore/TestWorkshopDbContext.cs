@@ -18,7 +18,7 @@ public class TestWorkshopDbContext : AbpDbContext<TestWorkshopDbContext>, ITenan
     public DbSet<WorkshopAlarm> Alarms { get; set; }
     public DbSet<WorkshopRealtimeData> RealtimeData { get; set; }
 
-    #region ������ر�
+    #region 系统内置
 
 
     // Platform
