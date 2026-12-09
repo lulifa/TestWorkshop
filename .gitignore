@@ -187,6 +187,7 @@ FodyWeavers.xsd
 # ==============================================
 # ABP 后端专属规则
 # ==============================================
+appsettings.Production.json
 services/TestWorkshop.Web/Logs/*
 services/TestWorkshop.Web.Host/Logs/*
 services/TestWorkshop.Web.Public/Logs/*
