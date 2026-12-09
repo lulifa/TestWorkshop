@@ -16,6 +16,7 @@ public class InitializeWorkshopInput
     public string AccountPrefix { get; set; }
 
     [Required]
+    [DisableAuditing]
     [StringLength(128, MinimumLength = 6)]
     public string InitialPassword { get; set; }
 

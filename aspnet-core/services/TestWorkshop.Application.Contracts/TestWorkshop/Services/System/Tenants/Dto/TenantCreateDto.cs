@@ -8,6 +8,7 @@ public class TenantCreateDto : TenantCreateOrUpdateBase
     public string AdminEmailAddress { get; set; }
 
     [Required]
+    [DisableAuditing]
     [MaxLength(128)]
     public string AdminPassword { get; set; }
 
@@ -19,6 +20,7 @@ public class TenantCreateDto : TenantCreateOrUpdateBase
     /// <summary>
     /// 默认数据库连接字符串
     /// </summary>
+    [DisableAuditing]
     [DynamicStringLength(typeof(TenantConnectionStringConsts), nameof(TenantConnectionStringConsts.MaxValueLength))]
     public string DefaultConnectionString { get; set; }
 

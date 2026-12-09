@@ -8,8 +8,9 @@ public class Program
             .WriteTo.Async(c => c.File(
                 "Logs/log-.txt", 
                 rollingInterval: RollingInterval.Day, 
-                retainedFileCountLimit: 300, 
-                fileSizeLimitBytes: 100 * 1024 * 1024, 
+                retainedFileCountLimit: 120, 
+                retainedFileTimeLimit: TimeSpan.FromDays(90), 
+                fileSizeLimitBytes: 50 * 1024 * 1024, 
                 rollOnFileSizeLimit: true
                 ))
             .WriteTo.Async(c => c.Console())
@@ -28,9 +29,10 @@ public class Program
                     #if DEBUG
                         .MinimumLevel.Debug()
                     #else
-                        .MinimumLevel.Information()
+                        .MinimumLevel.Warning()
+                        .MinimumLevel.Override("TestWorkshop", LogEventLevel.Information)
                     #endif
-                        .MinimumLevel.Override("Microsoft", LogEventLevel.Information)
+                        .MinimumLevel.Override("Microsoft.Hosting.Lifetime", LogEventLevel.Information)
                         .MinimumLevel.Override(
                             "Microsoft.AspNetCore.Hosting.Diagnostics",
                             LogEventLevel.Warning)
@@ -48,8 +50,9 @@ public class Program
                         .WriteTo.Async(c => c.File(
                             "Logs/log-.txt", 
                             rollingInterval: RollingInterval.Day, 
-                            retainedFileCountLimit: 300, 
-                            fileSizeLimitBytes: 100 * 1024 * 1024, 
+                            retainedFileCountLimit: 120, 
+                            retainedFileTimeLimit: TimeSpan.FromDays(90), 
+                            fileSizeLimitBytes: 50 * 1024 * 1024, 
                             rollOnFileSizeLimit: true
                             ))
                         .WriteTo.Async(c => c.Console());
