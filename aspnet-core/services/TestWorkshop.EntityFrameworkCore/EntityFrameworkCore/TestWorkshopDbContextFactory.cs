@@ -21,9 +21,17 @@ public class TestWorkshopDbContextFactory : IDesignTimeDbContextFactory<TestWork
 
     private static IConfigurationRoot BuildConfiguration()
     {
+        // EF Core tooling has no host environment by default. Keep local commands on
+        // Development unless the caller explicitly selects another environment.
+        var environment = Environment.GetEnvironmentVariable("DOTNET_ENVIRONMENT")
+                          ?? Environment.GetEnvironmentVariable("ASPNETCORE_ENVIRONMENT")
+                          ?? "Development";
+
         var builder = new ConfigurationBuilder()
             .SetBasePath(Path.Combine(Directory.GetCurrentDirectory(), "../TestWorkshop.DbMigrator/"))
-            .AddJsonFile("appsettings.json", optional: false);
+            .AddJsonFile("appsettings.json", optional: false)
+            .AddJsonFile($"appsettings.{environment}.json", optional: true)
+            .AddEnvironmentVariables();
 
         return builder.Build();
     }
