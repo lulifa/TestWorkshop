@@ -37,19 +37,13 @@ import {
   ReloadOutlined,
   StopOutlined,
 } from '@ant-design/icons-vue';
-import {
-  Button,
-  Dropdown,
-  Menu,
-  message,
-  Modal,
-  Space,
-  Tag,
-} from 'ant-design-vue';
+import { Button, Dropdown, Menu, message, Modal, Space } from 'ant-design-vue';
 
 import { useVbenVxeGrid } from '#/adapter/vxe-table';
 import { WorkshopSelect } from '#/components/workshop-select';
 import { createYearRangePresets } from '#/utils/year-range-presets';
+
+import WorkshopOrderStatusTag from './WorkshopOrderStatusTag.vue';
 
 defineOptions({
   name: 'WorkshopOrderManagement',
@@ -140,30 +134,6 @@ const statusOptions = [
     value: WorkshopOrderStatus.Cancelled,
   },
 ];
-
-const statusColorMap: Record<WorkshopOrderStatus, string> = {
-  [WorkshopOrderStatus.Draft]: 'default',
-  [WorkshopOrderStatus.Testing]: 'processing',
-  [WorkshopOrderStatus.PendingReview]: 'warning',
-  [WorkshopOrderStatus.ReviewApproved]: 'success',
-  [WorkshopOrderStatus.ReviewRejected]: 'error',
-  [WorkshopOrderStatus.Cancelled]: 'error',
-};
-
-const statusLabelMap: Record<WorkshopOrderStatus, string> = {
-  [WorkshopOrderStatus.Draft]: $t('TestWorkshop.WorkshopOrder:Draft'),
-  [WorkshopOrderStatus.Testing]: $t('TestWorkshop.WorkshopOrder:Testing'),
-  [WorkshopOrderStatus.PendingReview]: $t(
-    'TestWorkshop.WorkshopOrder:PendingReview',
-  ),
-  [WorkshopOrderStatus.ReviewApproved]: $t(
-    'TestWorkshop.WorkshopOrder:ReviewApproved',
-  ),
-  [WorkshopOrderStatus.ReviewRejected]: $t(
-    'TestWorkshop.WorkshopOrder:ReviewRejected',
-  ),
-  [WorkshopOrderStatus.Cancelled]: $t('TestWorkshop.WorkshopOrder:Cancelled'),
-};
 
 const formOptions: VbenFormProps = {
   collapsed: false,
@@ -659,9 +629,10 @@ onMounted(() => {
         </span>
       </template>
       <template #status="{ row }">
-        <Tag :color="statusColorMap[row.status]">
-          {{ statusLabelMap[row.status] ?? row.statusName }}
-        </Tag>
+        <WorkshopOrderStatusTag
+          :fallback-label="row.statusName"
+          :status="row.status"
+        />
       </template>
       <template #action="{ row }">
         <div class="flex flex-row items-center justify-center">

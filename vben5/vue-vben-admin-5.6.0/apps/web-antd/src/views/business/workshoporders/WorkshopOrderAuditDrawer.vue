@@ -35,6 +35,8 @@ import {
 
 import PdfPreview from '#/components/file-preview/PdfPreview.vue';
 
+import WorkshopOrderStatusTag from './WorkshopOrderStatusTag.vue';
+
 const emits = defineEmits<{
   (event: 'change', data: WorkshopOrderDto): void;
 }>();
@@ -91,30 +93,6 @@ const canSubmitAudit = computed(() => {
 const canPreviewReport = computed(() => {
   return !!order.value?.hasTestReport;
 });
-
-const statusLabelMap: Record<WorkshopOrderStatus, string> = {
-  [WorkshopOrderStatus.Draft]: $t('TestWorkshop.WorkshopOrder:Draft'),
-  [WorkshopOrderStatus.Testing]: $t('TestWorkshop.WorkshopOrder:Testing'),
-  [WorkshopOrderStatus.PendingReview]: $t(
-    'TestWorkshop.WorkshopOrder:PendingReview',
-  ),
-  [WorkshopOrderStatus.ReviewApproved]: $t(
-    'TestWorkshop.WorkshopOrder:ReviewApproved',
-  ),
-  [WorkshopOrderStatus.ReviewRejected]: $t(
-    'TestWorkshop.WorkshopOrder:ReviewRejected',
-  ),
-  [WorkshopOrderStatus.Cancelled]: $t('TestWorkshop.WorkshopOrder:Cancelled'),
-};
-
-const statusColorMap: Record<WorkshopOrderStatus, string> = {
-  [WorkshopOrderStatus.Draft]: 'default',
-  [WorkshopOrderStatus.Testing]: 'processing',
-  [WorkshopOrderStatus.PendingReview]: 'warning',
-  [WorkshopOrderStatus.ReviewApproved]: 'success',
-  [WorkshopOrderStatus.ReviewRejected]: 'error',
-  [WorkshopOrderStatus.Cancelled]: 'error',
-};
 
 const reportStatusLabelMap: Record<WorkshopTestReportStatus, string> = {
   [WorkshopTestReportStatus.NotReady]: $t(
@@ -301,9 +279,10 @@ function revokePreviewUrl() {
                 {{ order.orderNo }}
               </div>
             </div>
-            <Tag :color="statusColorMap[order.status]">
-              {{ statusLabelMap[order.status] ?? order.statusName }}
-            </Tag>
+            <WorkshopOrderStatusTag
+              :fallback-label="order.statusName"
+              :status="order.status"
+            />
           </div>
 
           <div
