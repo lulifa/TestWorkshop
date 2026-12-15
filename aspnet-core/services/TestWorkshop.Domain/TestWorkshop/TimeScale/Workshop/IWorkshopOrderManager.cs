@@ -18,7 +18,7 @@ public interface IWorkshopOrderManager
         Guid projectSupervisorUserId,
         DateTime requiredCompletionTime);
 
-    Task<WorkshopOrder> StartTestAsync(Guid id);
+    Task<WorkshopOrder> StartTestAsync(Guid id, Guid testedByUserId);
 
     Task<WorkshopOrder> EndTestAsync(Guid id);
 

@@ -87,7 +87,7 @@ public class WorkshopOrderManager : DomainService, IWorkshopOrderManager
         return order;
     }
 
-    public virtual async Task<WorkshopOrder> StartTestAsync(Guid id)
+    public virtual async Task<WorkshopOrder> StartTestAsync(Guid id, Guid testedByUserId)
     {
         var order = await _orderRepository.GetAsync(id);
 
@@ -99,14 +99,15 @@ public class WorkshopOrderManager : DomainService, IWorkshopOrderManager
             throw new UserFriendlyException($"设备已被订单 {activeOrder.OrderNo} 占用，不能重复开始测试");
         }
 
-        order.StartTest(GetLocalNow());
+        order.StartTest(GetLocalNow(), testedByUserId);
         await _orderRepository.UpdateAsync(order, autoSave: true);
 
         _logger.LogInformation(
-            "订单开始测试: OrderId={OrderId}, OrderNo={OrderNo}, DeviceId={DeviceId}",
+            "订单开始测试: OrderId={OrderId}, OrderNo={OrderNo}, DeviceId={DeviceId}, TestedByUserId={TestedByUserId}",
             order.Id,
             order.OrderNo,
-            order.DeviceId);
+            order.DeviceId,
+            order.TestedByUserId);
         return order;
     }
 

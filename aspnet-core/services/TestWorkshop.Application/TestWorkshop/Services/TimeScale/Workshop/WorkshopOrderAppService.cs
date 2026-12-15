@@ -96,14 +96,19 @@ public class WorkshopOrderAppService : TestWorkshopAppService, IWorkshopOrderApp
             deviceQuery.Where(x => deviceIds.Contains(x.Id)));
         var deviceMap = devices.ToDictionary(x => x.Id);
 
-        var supervisorIds = result.Items
-            .Select(x => x.ProjectSupervisorUserId)
+        var userIds = result.Items
+            .SelectMany(x => new[]
+            {
+                x.ProjectSupervisorUserId,
+                x.TestedByUserId ?? Guid.Empty
+            })
+            .Where(x => x != Guid.Empty)
             .Distinct()
             .ToList();
-        var supervisors = supervisorIds.Count == 0
+        var users = userIds.Count == 0
             ? new List<IdentityUser>()
-            : await _identityUserRepository.GetListByIdListAsync(supervisorIds);
-        var supervisorMap = supervisors.ToDictionary(x => x.Id);
+            : await _identityUserRepository.GetListByIdListAsync(userIds);
+        var userMap = users.ToDictionary(x => x.Id);
         var reportCountMap = await GetTestReportFileCountMapAsync(
             result.Items.Select(x => x.Id).ToList());
 
@@ -112,8 +117,11 @@ public class WorkshopOrderAppService : TestWorkshopAppService, IWorkshopOrderApp
                 order,
                 deviceMap.GetValueOrDefault(order.DeviceId),
                 GetUserName(
-                    supervisorMap.GetValueOrDefault(order.ProjectSupervisorUserId)),
-                reportCountMap.GetValueOrDefault(order.Id)))
+                    userMap.GetValueOrDefault(order.ProjectSupervisorUserId)),
+                reportCountMap.GetValueOrDefault(order.Id),
+                GetUserName(order.TestedByUserId.HasValue
+                    ? userMap.GetValueOrDefault(order.TestedByUserId.Value)
+                    : null)))
             .ToList();
 
         return new PagedResultDto<WorkshopOrderDto>(result.TotalCount, items);
@@ -231,7 +239,7 @@ public class WorkshopOrderAppService : TestWorkshopAppService, IWorkshopOrderApp
     public virtual async Task<WorkshopOrderDto> StartTestAsync(Guid id)
     {
         await EnsureOrderAccessibleAsync(await _orderRepository.GetAsync(id));
-        var order = await _orderManager.StartTestAsync(id);
+        var order = await _orderManager.StartTestAsync(id, CurrentUser.GetId());
         var device = await _deviceRepository.FindAsync(order.DeviceId);
         return await ToDtoAsync(order, device);
     }
@@ -537,7 +545,8 @@ public class WorkshopOrderAppService : TestWorkshopAppService, IWorkshopOrderApp
         WorkshopOrder order,
         WorkshopDevice device,
         string projectSupervisorName = null,
-        int testReportFileCount = 0)
+        int testReportFileCount = 0,
+        string testedByName = null)
     {
         return new WorkshopOrderDto
         {
@@ -551,6 +560,8 @@ public class WorkshopOrderAppService : TestWorkshopAppService, IWorkshopOrderApp
             RequiredCompletionTime = order.RequiredCompletionTime,
             Status = order.Status,
             TestStartedAt = order.TestStartedAt,
+            TestedByUserId = order.TestedByUserId,
+            TestedByName = testedByName,
             TestEndedAt = order.TestEndedAt,
             TestReportStatus = order.TestReportStatus,
             TestReportFetchedAt = order.TestReportFetchedAt,
@@ -592,8 +603,9 @@ public class WorkshopOrderAppService : TestWorkshopAppService, IWorkshopOrderApp
         return ToDto(
             order,
             device,
-            await GetProjectSupervisorNameAsync(order.ProjectSupervisorUserId),
-            reportFiles.Count);
+            await GetUserNameByIdAsync(order.ProjectSupervisorUserId),
+            reportFiles.Count,
+            await GetUserNameByIdAsync(order.TestedByUserId));
     }
 
     private async Task<List<FileObject>> GetTestReportFileObjectsAsync(Guid orderId)
@@ -729,14 +741,14 @@ public class WorkshopOrderAppService : TestWorkshopAppService, IWorkshopOrderApp
         return user.Name.IsNullOrWhiteSpace() ? user.UserName : user.Name;
     }
 
-    private async Task<string> GetProjectSupervisorNameAsync(Guid userId)
+    private async Task<string> GetUserNameByIdAsync(Guid? userId)
     {
-        if (userId == Guid.Empty)
+        if (!userId.HasValue || userId.Value == Guid.Empty)
         {
             return null;
         }
 
-        var user = await _identityUserRepository.FindAsync(userId);
+        var user = await _identityUserRepository.FindAsync(userId.Value);
         return GetUserName(user);
     }
 

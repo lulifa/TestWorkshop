@@ -1095,6 +1095,10 @@ namespace TestWorkshop.Migrations
                         .HasColumnType("timestamp without time zone")
                         .HasComment("实际测试开始时间（本地时间）");
 
+                    b.Property<Guid?>("TestedByUserId")
+                        .HasColumnType("uuid")
+                        .HasComment("实际执行测试的用户ID");
+
                     b.HasKey("Id");
 
                     b.HasIndex("DeviceId")

@@ -228,6 +228,13 @@ const gridOptions: VxeGridProps<WorkshopOrderDto> = {
       title: $t('page.business.projectSupervisor'),
     },
     {
+      align: 'left',
+      field: 'testedByName',
+      formatter: ({ cellValue }) => cellValue || '-',
+      minWidth: 120,
+      title: $t('TestWorkshop.WorkshopOrder:TestedBy'),
+    },
+    {
       align: 'center',
       field: 'status',
       minWidth: 150,

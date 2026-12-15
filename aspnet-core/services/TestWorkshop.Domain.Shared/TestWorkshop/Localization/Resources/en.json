@@ -241,6 +241,7 @@
     "WorkshopOrder:Cancelled": "Cancelled",
     "WorkshopOrder:TestStartedAt": "Test Started At",
     "WorkshopOrder:TestEndedAt": "Test Ended At",
+    "WorkshopOrder:TestedBy": "Tested By",
     "WorkshopOrder:StartTest": "Start Test",
     "WorkshopOrder:EndTest": "End Test",
     "WorkshopOrder:CancelOrder": "Cancel Order",

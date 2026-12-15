@@ -48,6 +48,8 @@ interface WorkshopOrderDto extends EntityDto<string> {
   requiredCompletionTime: string;
   status: WorkshopOrderStatus;
   statusName?: string;
+  testedByName?: string;
+  testedByUserId?: string;
   testEndedAt?: string;
   testReportFetchedAt?: string;
   testReportFileCount: number;

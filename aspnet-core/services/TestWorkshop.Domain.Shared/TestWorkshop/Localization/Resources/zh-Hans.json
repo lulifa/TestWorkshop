@@ -241,6 +241,7 @@
     "WorkshopOrder:Cancelled": "已取消",
     "WorkshopOrder:TestStartedAt": "测试开始时间",
     "WorkshopOrder:TestEndedAt": "测试结束时间",
+    "WorkshopOrder:TestedBy": "测试人",
     "WorkshopOrder:StartTest": "开始测试",
     "WorkshopOrder:EndTest": "结束测试",
     "WorkshopOrder:CancelOrder": "取消订单",

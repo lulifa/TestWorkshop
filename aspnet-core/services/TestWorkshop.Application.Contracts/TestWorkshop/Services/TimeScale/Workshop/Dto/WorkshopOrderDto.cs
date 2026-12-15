@@ -43,6 +43,16 @@ public class WorkshopOrderDto : EntityDto<Guid>
 
     public DateTime? TestStartedAt { get; set; }
 
+    /// <summary>
+    /// 测试人用户ID
+    /// </summary>
+    public Guid? TestedByUserId { get; set; }
+
+    /// <summary>
+    /// 测试人姓名
+    /// </summary>
+    public string TestedByName { get; set; }
+
     public DateTime? TestEndedAt { get; set; }
 
     /// <summary>

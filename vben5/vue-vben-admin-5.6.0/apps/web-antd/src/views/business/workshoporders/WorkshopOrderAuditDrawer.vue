@@ -286,7 +286,7 @@ function revokePreviewUrl() {
           </div>
 
           <div
-            class="mt-4 grid grid-cols-1 gap-4 border-t border-border pt-3 sm:grid-cols-3"
+            class="mt-4 grid grid-cols-1 gap-4 border-t border-border pt-3 sm:grid-cols-2 xl:grid-cols-4"
           >
             <div class="min-w-0">
               <div class="text-xs text-muted-foreground">
@@ -308,6 +308,14 @@ function revokePreviewUrl() {
               </div>
               <div class="mt-1 truncate text-sm font-medium">
                 {{ order.projectSupervisorName || '-' }}
+              </div>
+            </div>
+            <div class="min-w-0">
+              <div class="text-xs text-muted-foreground">
+                {{ $t('TestWorkshop.WorkshopOrder:TestedBy') }}
+              </div>
+              <div class="mt-1 truncate text-sm font-medium">
+                {{ order.testedByName || '-' }}
               </div>
             </div>
             <div class="min-w-0">

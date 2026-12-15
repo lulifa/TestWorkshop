@@ -27,6 +27,11 @@ public class WorkshopOrder : FullAuditedAggregateRoot<Guid>, IMultiTenant
     public DateTime? TestStartedAt { get; private set; }
 
     /// <summary>
+    /// 实际执行测试的用户ID
+    /// </summary>
+    public Guid? TestedByUserId { get; private set; }
+
+    /// <summary>
     /// 实际测试结束时间，使用本地时间保存
     /// </summary>
     public DateTime? TestEndedAt { get; private set; }
@@ -97,16 +102,21 @@ public class WorkshopOrder : FullAuditedAggregateRoot<Guid>, IMultiTenant
     /// <summary>
     /// 开始测试并占用设备。
     /// </summary>
-    public void StartTest(DateTime startedAt)
+    public void StartTest(DateTime startedAt, Guid testedByUserId)
     {
         EnsureDraft();
         if (startedAt == default)
         {
             throw new UserFriendlyException("测试开始时间不能为空");
         }
+        if (testedByUserId == Guid.Empty)
+        {
+            throw new UserFriendlyException("测试人不能为空");
+        }
 
         Status = WorkshopOrderStatus.Testing;
         TestStartedAt = DateTime.SpecifyKind(startedAt, DateTimeKind.Unspecified);
+        TestedByUserId = testedByUserId;
         TestEndedAt = null;
     }
 

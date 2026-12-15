@@ -58,6 +58,9 @@ public static class TestWorkshopDbContextModelCreatingExtensions
                 .HasColumnType("timestamp without time zone")
                 .HasComment("实际测试开始时间（本地时间）");
 
+            b.Property(p => p.TestedByUserId)
+                .HasComment("实际执行测试的用户ID");
+
             b.Property(p => p.TestEndedAt)
                 .HasColumnType("timestamp without time zone")
                 .HasComment("实际测试结束时间（本地时间）");
