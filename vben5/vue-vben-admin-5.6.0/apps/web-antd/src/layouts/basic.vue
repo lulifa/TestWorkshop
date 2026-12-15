@@ -96,6 +96,7 @@ watch(
         :menus
         :text="userStore.userInfo?.realName"
         :description
+        show-name
         @logout="handleLogout"
       />
     </template>

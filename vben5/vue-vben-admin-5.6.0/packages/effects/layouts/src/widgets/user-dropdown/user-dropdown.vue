@@ -6,7 +6,7 @@ import type { AnyFunction } from '@vben/types';
 import { computed, useTemplateRef, watch } from 'vue';
 
 import { useHoverToggle } from '@vben/hooks';
-import { LockKeyhole, LogOut } from '@vben/icons';
+import { ChevronDown, LockKeyhole, LogOut } from '@vben/icons';
 import { $t } from '@vben/locales';
 import { preferences, usePreferences } from '@vben/preferences';
 import { useAccessStore } from '@vben/stores';
@@ -53,6 +53,11 @@ interface Props {
   }>;
 
   /**
+   * 是否在触发区域显示用户名
+   */
+  showName?: boolean;
+
+  /**
    * 标签文本
    */
   tagText?: string;
@@ -75,6 +80,7 @@ const props = withDefaults(defineProps<Props>(), {
   description: '',
   enableShortcutKey: true,
   menus: () => [],
+  showName: false,
   showShortcutKey: true,
   tagText: '',
   text: '',
@@ -195,10 +201,28 @@ if (enableShortcutKey.value) {
 
   <DropdownMenu v-model:open="openPopover">
     <DropdownMenuTrigger ref="refTrigger" :disabled="props.trigger === 'hover'">
-      <div class="hover:bg-accent ml-1 mr-2 cursor-pointer rounded-full p-1.5">
-        <div class="hover:text-accent-foreground flex-center">
+      <div
+        class="hover:bg-accent mr-2 flex cursor-pointer items-center transition-colors"
+        :class="
+          showName
+            ? 'ml-1 gap-2 rounded-lg px-2 py-1.5'
+            : 'ml-1 rounded-full p-1.5'
+        "
+      >
+        <div class="hover:text-accent-foreground flex-center shrink-0">
           <VbenAvatar :alt="text" :src="avatar" class="size-8" dot />
         </div>
+        <span
+          v-if="showName"
+          class="text-foreground hidden max-w-32 truncate text-sm font-medium md:block"
+          :title="text"
+        >
+          {{ text }}
+        </span>
+        <ChevronDown
+          v-if="showName"
+          class="text-muted-foreground hidden size-3.5 shrink-0 md:block"
+        />
       </div>
     </DropdownMenuTrigger>
     <DropdownMenuContent class="mr-2 min-w-[240px] p-0 pb-1">
