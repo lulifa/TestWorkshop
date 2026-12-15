@@ -20,7 +20,6 @@ import WorkbenchHeader from './WorkbenchHeader.vue';
 import WorkbenchNotificationList from './WorkbenchNotificationList.vue';
 import WorkbenchQuickNav from './WorkbenchQuickNav.vue';
 import WorkbenchTodo from './WorkbenchTodo.vue';
-import WorkbenchWeather from './WorkbenchWeather.vue';
 
 defineEmits<{
   (event: 'navTo', menu: FavoriteMenu): void;
@@ -133,8 +132,6 @@ onMounted(onInit);
         {{ getWelcomeTitle }}
       </template>
     </WorkbenchHeader>
-
-    <WorkbenchWeather />
 
     <div class="mt-5 flex flex-col lg:flex-row">
       <div class="mr-4 w-full lg:w-3/5">

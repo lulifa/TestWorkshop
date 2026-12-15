@@ -29,7 +29,7 @@
 
 ### 仪表盘 / 工作台
 
-- 工作台欢迎页、天气信息（UAPI，可配置 `VITE_UAPI_API_KEY`）
+- 工作台欢迎页
 - 常用菜单快捷导航、收藏菜单管理
 - 消息中心和通告趋势展示
 - 待办事项当前为占位实现
@@ -221,7 +221,6 @@ pnpm dev:antd
 - `VITE_GLOB_AUTHORITY`：认证中心地址，默认 `http://localhost:44349`
 - `VITE_GLOB_CLIENT_ID`：OpenIddict 客户端 ID
 - `VITE_GLOB_CLIENT_SECRET`：客户端密钥
-- `VITE_UAPI_API_KEY`：工作台天气接口密钥，可选
 
 生产环境还需要配置 `apps/web-antd/.env.production`，重点检查 API 地址、认证中心地址、OIDC 客户端 ID 和回调地址。不要把生产客户端密钥写入仓库。
 
