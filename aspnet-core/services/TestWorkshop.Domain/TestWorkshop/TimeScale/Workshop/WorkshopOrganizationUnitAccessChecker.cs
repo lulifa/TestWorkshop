@@ -1,12 +1,18 @@
 namespace TestWorkshop.TimeScale;
 
 /// <summary>
-/// 车间可见性判断实现：管理员不限制；其他人的可见范围 = 自己所属的组织单元。
+/// 车间可见性判断实现：管理员和调度员不限制；其他人的可见范围 = 自己所属的组织单元。
 /// </summary>
 public class WorkshopOrganizationUnitAccessChecker :
     DomainService,
     IWorkshopOrganizationUnitAccessChecker
 {
+    private static readonly string[] OrganizationUnitUnrestrictedRoles =
+    {
+        RoleConstants.admin,
+        RoleConstants.dispatcher
+    };
+
     private readonly IdentityUserManager _userManager;
     private readonly ICurrentUser _currentUser;
 
@@ -20,7 +26,7 @@ public class WorkshopOrganizationUnitAccessChecker :
 
     public virtual async Task<HashSet<Guid>> GetAccessibleOrganizationUnitIdsAsync()
     {
-        if (_currentUser.IsInRole(RoleConstants.admin))
+        if (OrganizationUnitUnrestrictedRoles.Any(_currentUser.IsInRole))
         {
             return null;
         }
