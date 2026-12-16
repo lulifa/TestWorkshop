@@ -64,11 +64,11 @@
 ### 车间设备与遥测
 
 - 车间设备管理：分页查询、筛选、新增、编辑、删除，维护设备编码、名称、类型和所属组织机构
-- 遥测任务管理：CSV 上传、模拟数据上传、任务列表和统计、失败重试、单个/批量删除、文件预览与下载
-- 后台处理链路：上传文件后创建遥测任务，后台 Worker 定时认领并解析 `index,value` 文件，汇总为波形数组写入 TimescaleDB
+- 图谱文件管理：CSV 上传、模拟数据上传、文件列表和统计、解析失败重试、单个/批量删除、文件预览与下载
+- 后台处理链路：上传文件后创建图谱文件解析记录，后台 Worker 定时认领并解析 `index,value` 文件，汇总为波形数组写入 TimescaleDB
 - 参数管理：接口参数写入 `FileObject.ExtraProperties`，任务页面可查看参数详情并复制为 JSON
 - 数据存储：设备遥测写入 `WorkshopDeviceTelemetries` 超级表，按 `DeviceId + Timestamp + ChannelType` 建立主键
-- 可靠性处理：任务处理中卡死自动恢复，失败任务指数退避重试，过期任务、CSV 和设备遥测分块定时清理
+- 可靠性处理：图谱文件解析卡死自动恢复，解析失败指数退避重试，过期文件、CSV 和设备遥测分块定时清理
 - 数据保留清理：设备遥测数据和测试报告默认保留 3 年，实时数据保留 3 个月；审计日志和安全日志默认保留 365 天，已恢复报警默认保留 180 天
 
 ### 报警管理
@@ -199,8 +199,8 @@ pnpm dev:antd
 - `Redis:IsEnabled`：是否启用 Redis，未安装时可设为 `false`
 - `Redis:Configuration`：Redis 连接配置
 - `Blob:Path`：文件物理存储目录，例如 Linux 下的 `/data/telemetry`，Windows 本地可改为 `D:\\data\\telemetry`，并确保目录可写
-- `WorkshopTelemetry:RetentionDays`：遥测任务、FileObject、原始 CSV 和设备遥测超级表数据的统一保留天数，默认 1095 天（3 年）
-- `WorkshopTelemetry:FileCleanupIntervalMinutes`：过期遥测任务、文件和设备遥测分块的清理频率，默认 60 分钟
+- `WorkshopTelemetry:RetentionDays`：图谱文件解析记录、FileObject、原始 CSV 和设备遥测超级表数据的统一保留天数，默认 1095 天（3 年）
+- `WorkshopTelemetry:FileCleanupIntervalMinutes`：过期图谱文件、解析记录和设备遥测分块的清理频率，默认 60 分钟
 - `WorkshopRealtimeData:RetentionMonths`：实时数据保留月数，默认 3 个月
 - `WorkshopRealtimeData:CleanupIntervalMinutes`：实时数据分块清理频率，默认 60 分钟
 - `WorkshopTestReport:FileRetentionDays`：订单测试报告文件保留天数，默认 1095 天（3 年）
@@ -250,7 +250,7 @@ pnpm test:unit
 | 消息、通告、SignalR 实时通知     | 已实现                                                   |
 | 工作台、天气、收藏菜单           | 已实现                                                   |
 | 审计日志、安全日志、租户管理     | 已实现                                                   |
-| 车间设备管理、遥测任务           | 已实现，包含 CSV 上传、后台解析、重试和 TimescaleDB 写入 |
+| 车间设备管理、图谱文件           | 已实现，包含 CSV 上传、后台解析、重试和 TimescaleDB 写入 |
 | 报警管理（阈值 / 设备 / 通信）   | 已实现；10 秒即时检测、全员可见、不发送人员通知          |
 | 实时数据接收（下位机接口）       | 已实现接收、仪表盘展示和 3 个月保留清理；压缩策略未配置  |
 | 三方登录                         | 预留，未启用                                             |
@@ -262,15 +262,15 @@ pnpm test:unit
 - 天气接口使用第三方 UAPI，未配置密钥时前端会降级展示默认天气。
 - 消息、通告通过 SignalR 实时推送，同时持久化到数据库，右上角下拉和工作台会同步刷新。
 - 开发配置中的连接字符串、客户端密钥、证书口令等仅用于本地环境，部署前必须替换。
-- 遥测文件默认保存在后端配置的 `Blob:Path` 下，数据库只保存文件对象元数据；迁移或扩容时需要同步处理文件存储。
-- 遥测任务、原始 CSV 和 `WorkshopDeviceTelemetries` 超级表默认保留 1095 天（3 年）；`AppWorkshopRealtimeData` 默认保留 3 个自然月；订单测试报告文件默认保留 1095 天。三类数据均使用独立 Worker 清理，时间分块通过 `drop_chunks` 删除。
+- 图谱文件默认保存在后端配置的 `Blob:Path` 下，数据库只保存文件对象元数据；迁移或扩容时需要同步处理文件存储。
+- 图谱文件、原始 CSV 和 `WorkshopDeviceTelemetries` 超级表默认保留 1095 天（3 年）；`AppWorkshopRealtimeData` 默认保留 3 个自然月；订单测试报告文件默认保留 1095 天。三类数据均使用独立 Worker 清理，时间分块通过 `drop_chunks` 删除。
 
 ## 当前设计图
 
 以下图片基于当前 `master` 代码生成，生成日期为 2026-09-11：
 
 - [系统架构](docs/current/01-architecture.png)
-- [遥测数据流](docs/current/02-telemetry-flow.png)
+- [图谱文件解析流程](docs/current/02-telemetry-flow.png)
 - [部署拓扑](docs/current/03-deployment.png)
 - [版本与运行要求](docs/current/04-versions-and-requirements.png)
 

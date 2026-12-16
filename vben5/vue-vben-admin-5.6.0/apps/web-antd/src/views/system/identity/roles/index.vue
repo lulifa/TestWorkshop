@@ -201,13 +201,13 @@ function onPermissionChange(_name: string, key: string) {
         </Button>
       </template>
       <template #name="{ row }">
-        <Tag v-if="row.isStatic" color="#8baac4" style="margin-right: 5px">
+        <Tag v-if="row.isStatic" color="default" style="margin-right: 5px">
           {{ $t('AbpIdentity.Static') }}
         </Tag>
-        <Tag v-if="row.isDefault" color="#108ee9" style="margin-right: 5px">
+        <Tag v-if="row.isDefault" color="blue" style="margin-right: 5px">
           {{ $t('AbpIdentity.DisplayName:IsDefault') }}
         </Tag>
-        <Tag v-if="row.isPublic" color="#87d068" style="margin-right: 5px">
+        <Tag v-if="row.isPublic" color="green" style="margin-right: 5px">
           {{ $t('AbpIdentity.Public') }}
         </Tag>
         <span>{{ row.name }}</span>

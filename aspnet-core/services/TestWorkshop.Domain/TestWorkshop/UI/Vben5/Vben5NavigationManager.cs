@@ -177,12 +177,12 @@ public class Vben5NavigationManager : IVben5NavigationManager, ISingletonDepende
         modules.AddItem(
           new ApplicationMenu(
               name: "Vben5ModulesWorkshopTelemetry",
-              displayName: "遥测任务",
+              displayName: "图谱文件",
               url: "/modules/platform/telemetry",
               component: "/modules/platform/telemetry/index",
               icon: "mdi:file-cloud",
               order: 1,
-              description: "遥测任务")
+              description: "图谱文件")
             .SetProperty("title", "TestWorkshop.Telemetry:Title"));
         modules.AddItem(
           new ApplicationMenu(

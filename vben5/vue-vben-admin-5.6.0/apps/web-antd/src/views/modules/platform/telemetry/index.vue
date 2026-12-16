@@ -1,4 +1,4 @@
-<!-- 遥测任务管理 -->
+<!-- 图谱文件管理 -->
 <script lang="ts" setup>
 import type {
   WorkshopTelemetryStatisticsDto,
@@ -45,7 +45,7 @@ const yearRangePresets = createYearRangePresets();
 const statistics = ref<WorkshopTelemetryStatisticsDto>();
 const selectedRows = ref<WorkshopTelemetryTaskDto[]>([]);
 
-// 界面上“状态”列的虚拟状态：已替换（被后一次上传顶掉的历史任务，底层状态其实还是成功）
+// 界面上“状态”列的虚拟状态：已替换（被后一次上传顶掉的历史图谱文件，底层状态其实还是成功）
 const ReplacedStatusValue = 4;
 
 const statisticItems = computed(() => [

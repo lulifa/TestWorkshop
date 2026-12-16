@@ -566,7 +566,7 @@
                 <strong>车间业务</strong>
                 <span>
                   设备管理<br />
-                  遥测任务<br />
+                  图谱文件<br />
                   TimescaleDB 数据
                 </span>
               </div>
@@ -607,7 +607,7 @@
             </div>
             <div class="data-node">
               <strong>文件系统</strong>
-              <span>Blob:Path 保存遥测 CSV 与业务附件</span>
+              <span>Blob:Path 保存图谱 CSV 与业务附件</span>
             </div>
             <div class="data-node">
               <strong>Serilog 日志</strong>
@@ -626,7 +626,7 @@
       <header class="header">
         <div>
           <p class="kicker">CURRENT PROJECT · TELEMETRY PIPELINE</p>
-          <h1>车间遥测数据流</h1>
+          <h1>图谱文件解析流程</h1>
           <p class="subtitle">
             CSV 上传、异步任务处理、TimescaleDB 落库与前端任务管理
           </p>
@@ -638,7 +638,7 @@
         <article class="flow-step">
           <span class="step-no">1</span>
           <h3>下位机上传</h3>
-          <p>仅接受 .csv 文件，创建文件对象并生成遥测任务。</p>
+          <p>仅接受 .csv 文件，创建文件对象并生成图谱文件解析记录。</p>
           <code>POST /api/workshop/telemetry/upload</code>
         </article>
         <div class="flow-arrow">›</div>
@@ -729,7 +729,7 @@
             </div>
             <div class="deploy-node">
               <strong>车间下位机</strong>
-              <span>通过 HTTP 上传 CSV 遥测文件</span>
+              <span>通过 HTTP 上传 CSV 图谱文件</span>
             </div>
             <div class="deploy-node">
               <strong>监控与运维</strong>
@@ -784,7 +784,7 @@
                 <li>ASP.NET Core / .NET 9 单体宿主</li>
                 <li>OIDC 认证、ABP API、Swagger、Health</li>
                 <li>SignalR Notification Hub</li>
-                <li>遥测 Worker、清理 Worker</li>
+                <li>图谱解析 Worker、清理 Worker</li>
               </ul>
               <span class="deploy-badge">有状态文件与后台任务所在服务</span>
             </div>
@@ -817,7 +817,7 @@
             </div>
             <div class="deploy-node">
               <strong>持久卷</strong>
-              <span>遥测 CSV、附件、日志</span>
+              <span>图谱 CSV、附件、日志</span>
             </div>
           </div>
         </section>

@@ -51,7 +51,7 @@ const hasFailedTask = computed(() =>
   tasks.value.some((task) => task.status === WorkshopTelemetryStatus.Failed),
 );
 
-/** 默认只看当前有效的任务；被替换的历史任务属于异常数据，需要时手动展开。 */
+/** 默认只看当前有效的图谱文件；被替换的历史文件属于异常数据，需要时手动展开。 */
 const visibleTasks = computed(() =>
   showReplaced.value
     ? tasks.value
@@ -204,8 +204,8 @@ function bucketBy<T>(list: T[], resolve: (item: T) => string) {
 }
 
 /**
- * 顺着替换链走到头，返回最终接管该条数据的任务ID。
- * 替换链上的中间任务会指向下一个，只有链尾的 ReplacedByTaskId 为空。
+ * 顺着替换链走到头，返回最终接管该条数据的图谱文件ID。
+ * 替换链上的中间记录会指向下一个，只有链尾的 ReplacedByTaskId 为空。
  */
 function resolveLatestTaskId(
   taskId: number,

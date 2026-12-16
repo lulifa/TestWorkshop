@@ -8,17 +8,17 @@ export function useAuditlogs() {
   const { L } = useLocalization(['AbpAuditLogging', 'AbpUi']);
 
   const changeTypeColorMap = {
-    [ChangeType.Created]: { color: '#87d068', value: L('Created') },
-    [ChangeType.Deleted]: { color: 'red', value: L('Deleted') },
-    [ChangeType.Updated]: { color: '#108ee9', value: L('Updated') },
+    [ChangeType.Created]: { color: 'success', value: L('Created') },
+    [ChangeType.Deleted]: { color: 'error', value: L('Deleted') },
+    [ChangeType.Updated]: { color: 'processing', value: L('Updated') },
   };
 
   const methodColorMap: { [key: string]: string } = {
     DELETE: 'red',
-    GET: 'blue',
-    OPTIONS: 'cyan',
-    PATCH: 'pink',
-    POST: 'green',
+    GET: 'cyan',
+    OPTIONS: 'default',
+    PATCH: 'purple',
+    POST: 'blue',
     PUT: 'orange',
   };
   const getChangeTypeColor = computed(() => {
@@ -38,18 +38,18 @@ export function useAuditlogs() {
         return '';
       }
       if (statusCode >= 200 && statusCode < 300) {
-        return '#87d068';
+        return 'success';
       }
       if (statusCode >= 300 && statusCode < 400) {
-        return '#108ee9';
+        return 'processing';
       }
       if (statusCode >= 400 && statusCode < 500) {
-        return 'orange';
+        return 'warning';
       }
       if (statusCode >= 500) {
-        return 'red';
+        return 'error';
       }
-      return 'cyan';
+      return 'default';
     };
   });
 

@@ -27,6 +27,30 @@
   --workshop-navy-900: #0f3d63;
   --workshop-navy-800: #164f7d;
   --workshop-steel: #205f91;
+  --tag-neutral-bg: 210 30% 91%;
+  --tag-neutral-border: 210 22% 78%;
+  --tag-neutral-fg: 211 25% 39%;
+  --tag-blue-bg: 211 66% 93%;
+  --tag-blue-border: 211 48% 78%;
+  --tag-blue-fg: 213 68% 40%;
+  --tag-indigo-bg: 226 58% 94%;
+  --tag-indigo-border: 226 40% 81%;
+  --tag-indigo-fg: 228 52% 46%;
+  --tag-cyan-bg: 187 52% 92%;
+  --tag-cyan-border: 187 32% 75%;
+  --tag-cyan-fg: 191 58% 32%;
+  --tag-green-bg: 154 42% 92%;
+  --tag-green-border: 154 28% 75%;
+  --tag-green-fg: 158 48% 32%;
+  --tag-amber-bg: 39 72% 92%;
+  --tag-amber-border: 39 45% 76%;
+  --tag-amber-fg: 32 58% 35%;
+  --tag-rose-bg: 354 62% 94%;
+  --tag-rose-border: 354 40% 80%;
+  --tag-rose-fg: 354 54% 42%;
+  --tag-violet-bg: 267 52% 94%;
+  --tag-violet-border: 267 32% 80%;
+  --tag-violet-fg: 267 42% 46%;
 }
 
 body {
@@ -234,6 +258,91 @@ aside.bg-sidebar-deep {
 
 .ant-btn-primary {
   box-shadow: 0 6px 16px hsl(var(--primary) / 18%);
+}
+
+.ant-app .ant-tag:not(.ant-tag-has-color) {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  padding: 2px 9px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 18px;
+  color: hsl(var(--tag-neutral-fg));
+  background: hsl(var(--tag-neutral-bg));
+  border-color: hsl(var(--tag-neutral-border));
+  border-radius: 9999px;
+}
+
+.ant-app .ant-tag:not(.ant-tag-has-color).ant-tag-blue,
+.ant-app .ant-tag:not(.ant-tag-has-color).ant-tag-processing {
+  color: hsl(var(--tag-blue-fg));
+  background: hsl(var(--tag-blue-bg));
+  border-color: hsl(var(--tag-blue-border));
+}
+
+.ant-app .ant-tag:not(.ant-tag-has-color).ant-tag-geekblue {
+  color: hsl(var(--tag-indigo-fg));
+  background: hsl(var(--tag-indigo-bg));
+  border-color: hsl(var(--tag-indigo-border));
+}
+
+.ant-app .ant-tag:not(.ant-tag-has-color).ant-tag-cyan {
+  color: hsl(var(--tag-cyan-fg));
+  background: hsl(var(--tag-cyan-bg));
+  border-color: hsl(var(--tag-cyan-border));
+}
+
+.ant-app .ant-tag:not(.ant-tag-has-color).ant-tag-green,
+.ant-app .ant-tag:not(.ant-tag-has-color).ant-tag-lime,
+.ant-app .ant-tag:not(.ant-tag-has-color).ant-tag-success {
+  color: hsl(var(--tag-green-fg));
+  background: hsl(var(--tag-green-bg));
+  border-color: hsl(var(--tag-green-border));
+}
+
+.ant-app .ant-tag:not(.ant-tag-has-color).ant-tag-gold,
+.ant-app .ant-tag:not(.ant-tag-has-color).ant-tag-orange,
+.ant-app .ant-tag:not(.ant-tag-has-color).ant-tag-warning {
+  color: hsl(var(--tag-amber-fg));
+  background: hsl(var(--tag-amber-bg));
+  border-color: hsl(var(--tag-amber-border));
+}
+
+.ant-app .ant-tag:not(.ant-tag-has-color).ant-tag-red,
+.ant-app .ant-tag:not(.ant-tag-has-color).ant-tag-volcano,
+.ant-app .ant-tag:not(.ant-tag-has-color).ant-tag-error {
+  color: hsl(var(--tag-rose-fg));
+  background: hsl(var(--tag-rose-bg));
+  border-color: hsl(var(--tag-rose-border));
+}
+
+.ant-app .ant-tag:not(.ant-tag-has-color).ant-tag-magenta,
+.ant-app .ant-tag:not(.ant-tag-has-color).ant-tag-pink,
+.ant-app .ant-tag:not(.ant-tag-has-color).ant-tag-purple {
+  color: hsl(var(--tag-violet-fg));
+  background: hsl(var(--tag-violet-bg));
+  border-color: hsl(var(--tag-violet-border));
+}
+
+.ant-app
+  .ant-tag:not(.ant-tag-has-color):is(
+    .ant-tag-success,
+    .ant-tag-processing,
+    .ant-tag-warning,
+    .ant-tag-error
+  )::before {
+  width: 6px;
+  height: 6px;
+  margin-right: 6px;
+  content: '';
+  background: currentcolor;
+  border-radius: 9999px;
+  opacity: 0.75;
+}
+
+.ant-app .ant-tag:not(.ant-tag-has-color).ant-tag-borderless {
+  border-color: transparent;
 }
 
 .ant-input,
