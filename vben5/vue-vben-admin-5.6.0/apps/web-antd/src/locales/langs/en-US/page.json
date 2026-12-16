@@ -31,6 +31,16 @@
     "allWorkshops": "All Workshops",
     "searchDevice": "Search device name or code"
   },
+  "role": {
+    "admin": "Administrator",
+    "auditor": "Quality Auditor",
+    "dispatcher": "Dispatcher",
+    "guest": "Guest",
+    "projectSupervisor": "Project Supervisor",
+    "regionalManager": "Regional Manager",
+    "supervisor": "Workshop Supervisor",
+    "tester": "Test Engineer"
+  },
   "business": {
     "title": "Business",
     "all": "All",

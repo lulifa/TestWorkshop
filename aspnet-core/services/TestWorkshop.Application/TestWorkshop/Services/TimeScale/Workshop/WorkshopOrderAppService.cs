@@ -492,8 +492,8 @@ public class WorkshopOrderAppService : TestWorkshopAppService, IWorkshopOrderApp
         var taskIds = taskResult.Items.Select(x => x.Id).ToList();
         var telemetries = await _telemetryRepository.GetListByTaskIdsAsync(taskIds);
 
-        // 一张图谱 = 一个采集时间和测试时间段分组，组内每个 ChannelType 一条曲线。
-        var graphs = telemetries
+        // 一批文件对应一张图谱，组内每个 ChannelType 一条曲线。
+        var graphSources = telemetries
             .GroupBy(x => new
             {
                 x.DeviceId,
@@ -507,13 +507,16 @@ public class WorkshopOrderAppService : TestWorkshopAppService, IWorkshopOrderApp
             {
                 var startTime = group.Key.StartTime ?? group.Key.Timestamp;
                 var endTime = group.Key.EndTime ?? group.Key.Timestamp;
+                var secondPeriod = group.FirstOrDefault(
+                    x => x.StartTime2.HasValue && x.EndTime2.HasValue);
 
-                return new WorkshopTelemetryGraphGroupDto
+                return new
                 {
                     Timestamp = group.Key.Timestamp,
                     StartTime = startTime,
                     EndTime = endTime,
-                    DurationMs = Math.Max(0, (long)(endTime - startTime).TotalMilliseconds),
+                    SecondStartTime = secondPeriod?.StartTime2,
+                    SecondEndTime = secondPeriod?.EndTime2,
                     Channels = group
                         .OrderBy(x => x.ChannelType)
                         .Select(x => new WorkshopTelemetryGraphChannelDto
@@ -523,6 +526,33 @@ public class WorkshopOrderAppService : TestWorkshopAppService, IWorkshopOrderApp
                             Values = x.Value
                         })
                         .ToList()
+                };
+            })
+            .ToList();
+
+        // 按批次时间排序：两批文件时，第一张展示第一段，第二张展示第二段。
+        var hasTwoPeriods = graphSources.Count == 2
+            && graphSources[1].SecondStartTime.HasValue
+            && graphSources[1].SecondEndTime.HasValue;
+
+        var graphs = graphSources
+            .Select((graph, index) =>
+            {
+                var useSecondPeriod = hasTwoPeriods && index == 1;
+                var startTime = useSecondPeriod && graph.SecondStartTime.HasValue
+                    ? graph.SecondStartTime.Value
+                    : graph.StartTime;
+                var endTime = useSecondPeriod && graph.SecondEndTime.HasValue
+                    ? graph.SecondEndTime.Value
+                    : graph.EndTime;
+
+                return new WorkshopTelemetryGraphGroupDto
+                {
+                    Timestamp = graph.Timestamp,
+                    StartTime = startTime,
+                    EndTime = endTime,
+                    DurationMs = Math.Max(0, (long)(endTime - startTime).TotalMilliseconds),
+                    Channels = graph.Channels
                 };
             })
             .ToList();

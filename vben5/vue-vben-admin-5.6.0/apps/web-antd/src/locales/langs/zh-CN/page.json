@@ -31,6 +31,16 @@
     "allWorkshops": "全部车间",
     "searchDevice": "搜索设备名称或编码"
   },
+  "role": {
+    "admin": "管理员",
+    "auditor": "质量审核员",
+    "dispatcher": "调度",
+    "guest": "访客",
+    "projectSupervisor": "单船项目主管",
+    "regionalManager": "大区负责人",
+    "supervisor": "车间主管",
+    "tester": "测试工程师"
+  },
   "business": {
     "title": "业务管理",
     "all": "全部",

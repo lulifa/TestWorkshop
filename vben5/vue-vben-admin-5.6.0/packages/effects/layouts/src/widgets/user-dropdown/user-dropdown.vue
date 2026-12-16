@@ -219,6 +219,9 @@ if (enableShortcutKey.value) {
         >
           {{ text }}
         </span>
+        <template v-if="showName">
+          <slot name="nameSuffix"></slot>
+        </template>
         <ChevronDown
           v-if="showName"
           class="text-muted-foreground hidden size-3.5 shrink-0 md:block"

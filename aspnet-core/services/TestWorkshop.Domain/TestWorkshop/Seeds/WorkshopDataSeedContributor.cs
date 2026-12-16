@@ -222,19 +222,36 @@ public class WorkshopDataSeedContributor : IDataSeedContributor, ITransientDepen
 
             // 单船项目主管是订单上的必选人员，先给一个默认账号
             await EnsureUserAsync(
-                ProjectSupervisorUserId, "project.supervisor", "单船项目主管",
+                ProjectSupervisorUserId, "project.supervisor", "项目主管01",
                 "project.supervisor@testworkshop.local", RoleConstants.projectSupervisor, null, context.TenantId);
 
             // 调度：全局岗位（订单新建/编辑由调度或管理员负责），不隶属车间
             await EnsureUserAsync(
-                DispatcherUserId, "dispatcher", "调度员",
+                DispatcherUserId, "dispatcher", "调度员01",
                 "dispatcher@testworkshop.local", RoleConstants.dispatcher, null, context.TenantId);
 
             // 质量审核员：全局岗位，不隶属车间
             await EnsureUserAsync(
-                AuditorUserId, "auditor", "质量审核员",
+                AuditorUserId, "auditor", "审核员01",
                 "auditor@testworkshop.local", RoleConstants.auditor, null, context.TenantId);
+
+            await EnsureSystemAdminDisplayNameAsync();
         }
+    }
+
+    private async Task EnsureSystemAdminDisplayNameAsync()
+    {
+        var admin = await _identityUserManager.FindByNameAsync("admin");
+        if (admin == null
+            || (!admin.Name.IsNullOrWhiteSpace()
+                && !string.Equals(admin.Name, "admin", StringComparison.OrdinalIgnoreCase)))
+        {
+            return;
+        }
+
+        admin.Name = "系统管理员";
+        (await _identityUserManager.UpdateAsync(admin)).CheckErrors();
+        await _unitOfWorkManager.Current.SaveChangesAsync();
     }
 
     /// <summary>

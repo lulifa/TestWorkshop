@@ -152,9 +152,9 @@ export const useAuthStore = defineStore('auth', () => {
       userId: userInfoRes.sub ?? abpConfig.currentUser.id,
       username: userInfoRes.uniqueName ?? abpConfig.currentUser.userName,
       realName:
+        abpConfig.currentUser.name ??
         userInfoRes.given_name ??
         userInfoRes.name ??
-        abpConfig.currentUser.name ??
         abpConfig.currentUser.userName,
       avatar,
       desc: userInfoRes.uniqueName ?? userInfoRes.name,

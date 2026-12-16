@@ -13,6 +13,8 @@ import {
 import { preferences } from '@vben/preferences';
 import { useAccessStore, useUserStore } from '@vben/stores';
 
+import { RoleConstants } from '@abp/core';
+
 import { $t } from '#/locales';
 import { useAuthStore, useNotificationStore } from '#/store';
 import LoginForm from '#/views/_core/authentication/login.vue';
@@ -39,6 +41,29 @@ const avatar = computed(() => {
 });
 
 const description = computed(() => userStore.userInfo?.email ?? '');
+
+const rolePriority = [
+  { key: RoleConstants.Admin, labelKey: 'page.role.admin' },
+  { key: RoleConstants.Dispatcher, labelKey: 'page.role.dispatcher' },
+  { key: RoleConstants.Auditor, labelKey: 'page.role.auditor' },
+  { key: RoleConstants.Supervisor, labelKey: 'page.role.supervisor' },
+  { key: RoleConstants.Tester, labelKey: 'page.role.tester' },
+  {
+    key: RoleConstants.ProjectSupervisor,
+    labelKey: 'page.role.projectSupervisor',
+  },
+  {
+    key: RoleConstants.RegionalManager,
+    labelKey: 'page.role.regionalManager',
+  },
+  { key: RoleConstants.Guest, labelKey: 'page.role.guest' },
+] as const;
+
+const primaryRoleLabel = computed(() => {
+  const roles = new Set(userStore.userInfo?.roles ?? []);
+  const primaryRole = rolePriority.find(({ key }) => roles.has(key));
+  return primaryRole ? $t(primaryRole.labelKey) : '';
+});
 
 async function handleLogout() {
   await authStore.logout(false);
@@ -98,7 +123,24 @@ watch(
         :description
         show-name
         @logout="handleLogout"
-      />
+      >
+        <template #nameSuffix>
+          <span
+            v-if="primaryRoleLabel"
+            class="hidden shrink-0 rounded-full border border-foreground/20 bg-foreground/10 px-2 py-0.5 text-[11px] font-medium leading-4 text-foreground/80 lg:inline-flex"
+          >
+            {{ primaryRoleLabel }}
+          </span>
+        </template>
+        <template #tagText>
+          <span
+            v-if="primaryRoleLabel"
+            class="ml-2 rounded-full bg-foreground/5 px-2 py-0.5 text-xs font-normal text-muted-foreground"
+          >
+            {{ primaryRoleLabel }}
+          </span>
+        </template>
+      </UserDropdown>
     </template>
     <template #notification>
       <Notification

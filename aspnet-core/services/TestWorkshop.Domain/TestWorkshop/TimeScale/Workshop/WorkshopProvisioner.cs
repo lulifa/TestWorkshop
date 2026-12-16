@@ -40,6 +40,9 @@ public class WorkshopProvisioner : DomainService
             ? businessCode.ToLowerInvariant()
             : NormalizeRequired(request.AccountPrefix, "账号前缀").ToLowerInvariant();
         Check.NotNullOrWhiteSpace(request.InitialPassword, nameof(request.InitialPassword));
+        var shortDisplayName = displayName.EndsWith("车间", StringComparison.Ordinal)
+            ? displayName[..^2]
+            : displayName;
 
         var organizationUnit = await EnsureOrganizationUnitAsync(
             request.OrganizationUnitId,
@@ -52,17 +55,17 @@ public class WorkshopProvisioner : DomainService
             new AccountDefinition(
                 request.SupervisorUserId,
                 $"{accountPrefix}.supervisor",
-                $"{displayName}主管",
+                $"{shortDisplayName}主管01",
                 RoleConstants.supervisor),
             new AccountDefinition(
                 request.RegionalManagerUserId,
                 $"{accountPrefix}.regional",
-                $"{displayName}大区负责人",
+                $"{shortDisplayName}区域01",
                 RoleConstants.regionalManager),
             new AccountDefinition(
                 request.TesterUserId,
                 $"{accountPrefix}.tester",
-                $"{displayName}测试工程师",
+                $"{shortDisplayName}测试01",
                 RoleConstants.tester)
         };
 
