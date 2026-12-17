@@ -118,6 +118,7 @@ public class Vben5NavigationManager : IVben5NavigationManager, ISingletonDepende
                 icon: "lucide:activity",
                 order: 0,
                 description: "实时监控")
+            .SetProperty("affixTab", "true")
             .SetProperty("title", "page.dashboard.analytics")
          );
 
@@ -130,7 +131,7 @@ public class Vben5NavigationManager : IVben5NavigationManager, ISingletonDepende
                icon: "carbon:workspace",
                order: 1,
                description: "工作台")
-           .SetProperty("affixTab", "true")
+           .SetProperty("affixTab", "false")
            .SetProperty("title", "page.dashboard.workspace")
         );
 
