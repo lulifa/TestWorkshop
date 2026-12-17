@@ -291,6 +291,7 @@ public partial class TestWorkshopHttpApiHostModule
             options.IgnoredUrls.Add("/api/system/auditlog");
             options.IgnoredUrls.Add("/api/workshop/realtime-data");
             options.IgnoredUrls.Add("/api/workshop/telemetry/online");
+            options.IgnoredUrls.Add("/signalr");
         });
 
     }
