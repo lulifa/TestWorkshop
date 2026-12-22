@@ -12,7 +12,6 @@ export interface VbenAdminProAppConfigRaw {
   VITE_GLOB_AUTH_DINGDING_CLIENT_ID: string;
   VITE_GLOB_AUTH_DINGDING_CORP_ID: string;
   VITE_GLOB_CLIENT_ID: string;
-  VITE_GLOB_CLIENT_SECRET: string;
   VITE_GLOB_AUTHORITY: string;
   VITE_GLOB_AUDIENCE?: string;
   VITE_GLOB_ONLY_OIDC?: string;
@@ -33,7 +32,6 @@ export interface ApplicationConfig {
   authority: string;
   audience?: string;
   clientId: string;
-  clientSecret: string;
   onlyOidc?: boolean;
   disablePKCE?: boolean;
   uiFramework: string;

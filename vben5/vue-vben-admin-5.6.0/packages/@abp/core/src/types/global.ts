@@ -9,7 +9,6 @@ interface AuthConfig {
   audience?: string;
   authority: string;
   clientId: string;
-  clientSecret: string;
 }
 interface Environment {
   authConfig: AuthConfig;

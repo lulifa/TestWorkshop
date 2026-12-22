@@ -220,10 +220,9 @@ pnpm dev:antd
 
 - `VITE_PORT`：前端端口，默认 `4200`
 - `VITE_GLOB_AUTHORITY`：认证中心地址，默认 `http://localhost:44349`
-- `VITE_GLOB_CLIENT_ID`：OpenIddict 客户端 ID
-- `VITE_GLOB_CLIENT_SECRET`：客户端密钥
+- `VITE_GLOB_CLIENT_ID`：OpenIddict 公共客户端 ID
 
-生产环境还需要配置 `apps/web-antd/.env.production`，重点检查 API 地址、认证中心地址、OIDC 客户端 ID 和回调地址。不要把生产客户端密钥写入仓库。
+生产环境还需要配置 `apps/web-antd/.env.production`，重点检查 API 地址、认证中心地址、OIDC 客户端 ID 和回调地址。前端 SPA 使用 public client，不应配置 `client_secret`。
 
 ### 开发检查
 

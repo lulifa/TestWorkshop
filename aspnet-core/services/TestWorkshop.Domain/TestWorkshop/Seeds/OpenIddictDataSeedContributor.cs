@@ -88,7 +88,8 @@ public class OpenIddictDataSeedContributor : IDataSeedContributor, ITransientDep
                 var application = new AbpApplicationDescriptor
                 {
                     ClientId = vueClientId,
-                    ClientSecret = configurationSection["TestWorkshop_App:ClientSecret"],
+                    ClientType = OpenIddictConstants.ClientTypes.Public,
+                    ClientSecret = null,
                     ApplicationType = OpenIddictConstants.ApplicationTypes.Web,
                     ConsentType = OpenIddictConstants.ConsentTypes.Explicit,
                     DisplayName = "Abp Vue Admin Client",
@@ -118,7 +119,6 @@ public class OpenIddictDataSeedContributor : IDataSeedContributor, ITransientDep
                         OpenIddictConstants.Permissions.GrantTypes.Password,
                         OpenIddictConstants.Permissions.GrantTypes.RefreshToken,
                         OpenIddictConstants.Permissions.GrantTypes.DeviceCode,
-                        OpenIddictConstants.Permissions.GrantTypes.ClientCredentials,
 
                         OpenIddictConstants.Permissions.ResponseTypes.Code,
                         OpenIddictConstants.Permissions.ResponseTypes.CodeIdToken,

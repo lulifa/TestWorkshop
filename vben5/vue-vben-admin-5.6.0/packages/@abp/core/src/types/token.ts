@@ -2,8 +2,6 @@
 interface TokenRequest {
   /** 客户端id */
   clientId: string;
-  /** 客户端密钥 */
-  clientSecret: string;
 }
 /** 用户密码授权请求数据模型 */
 interface PasswordTokenRequest extends TokenRequest {

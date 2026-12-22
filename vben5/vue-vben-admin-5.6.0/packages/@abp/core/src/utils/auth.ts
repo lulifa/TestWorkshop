@@ -74,16 +74,10 @@ class AbpUserManager extends UserManager {
   }
   async signinQrCode(params: QrCodeTokenRequest) {
     const logger = this._logger.create('signinQrCode');
-    const client_secret = this.settings.client_secret;
-    if (!client_secret) {
-      logger.error('A client_id is required');
-      throw new Error('A client_id is required');
-    }
     const body = new URLSearchParams({
       key: params.key,
       grant_type: 'qr_code',
       client_id: this.settings.client_id,
-      client_secret,
     });
     this._writeUserId(body, params);
     this._writeTenantId(body, params);
@@ -95,17 +89,11 @@ class AbpUserManager extends UserManager {
     params: PasswordTokenRequestModel,
   ) {
     const logger = this._logger.create('signinResourceOwnerCredentials');
-    const client_secret = this.settings.client_secret;
-    if (!client_secret) {
-      logger.error('A client_id is required');
-      throw new Error('A client_id is required');
-    }
     const body = new URLSearchParams({
       username: params.username,
       password: params.password,
       grant_type: 'password',
       client_id: this.settings.client_id,
-      client_secret,
     });
     this._writeUserId(body, params);
     this._writeTwoFactorToken(body, params);
@@ -115,17 +103,11 @@ class AbpUserManager extends UserManager {
 
   async signinSmsCode(params: PhoneNumberTokenRequest) {
     const logger = this._logger.create('signinSmsCode');
-    const client_secret = this.settings.client_secret;
-    if (!client_secret) {
-      logger.error('A client_id is required');
-      throw new Error('A client_id is required');
-    }
     const body = new URLSearchParams({
       phone_number: params.phoneNumber,
       phone_verify_code: params.code,
       grant_type: 'phone_verify',
       client_id: this.settings.client_id,
-      client_secret,
     });
     this._writeUserId(body, params);
     this._writeTwoFactorToken(body, params);
@@ -133,7 +115,7 @@ class AbpUserManager extends UserManager {
   }
 }
 
-const { authority, audience, clientId, clientSecret, disablePKCE } =
+const { authority, audience, clientId, disablePKCE } =
   useAppConfig(import.meta.env, import.meta.env.PROD);
 
 const env = import.meta.env.PROD ? 'prod' : 'dev';
@@ -150,7 +132,6 @@ const ls = new SecureLS({
 const oidcSettings: UserManagerSettings = {
   authority,
   client_id: clientId,
-  client_secret: clientSecret,
   redirect_uri: `${window.location.origin}/signin-callback`,
   response_type: 'code',
   scope: audience,
