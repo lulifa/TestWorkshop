@@ -8,10 +8,8 @@ import { useAppConfig } from '@vben/hooks';
 import { preferences } from '@vben/preferences';
 
 import { useMenuTransform, useMyMenusApi } from '@abp/core';
-import { message } from 'ant-design-vue';
 
 import { BasicLayout, IFrameView } from '#/layouts';
-import { $t } from '#/locales';
 
 const forbiddenComponent = () => import('#/views/_core/fallback/forbidden.vue');
 
@@ -30,10 +28,6 @@ async function generateAccess(options: GenerateMenuAndRoutesOptions) {
   return await generateAccessible(preferences.app.accessMode, {
     ...options,
     fetchMenuListAsync: async () => {
-      message.loading({
-        content: `${$t('common.loadingMenu')}...`,
-        duration: 1.5,
-      });
       const { items } = await getAllApi({
         framework: uiFramework,
       });
