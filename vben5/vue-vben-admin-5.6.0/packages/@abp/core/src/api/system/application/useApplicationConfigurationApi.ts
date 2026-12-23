@@ -16,6 +16,7 @@ export function useApplicationConfigurationApi() {
       {
         params: options,
         method: 'GET',
+        silentError: true,
       },
     );
   }

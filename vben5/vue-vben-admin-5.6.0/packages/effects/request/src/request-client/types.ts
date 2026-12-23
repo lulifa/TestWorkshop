@@ -7,6 +7,10 @@ import type {
 
 type ExtendOptions<T = any> = {
   /**
+   * 是否静默处理请求错误，不触发全局错误提示。
+   */
+  silentError?: boolean;
+  /**
    * 参数序列化方式。预置的有
    * - brackets: ids[]=1&ids[]=2&ids[]=3
    * - comma: ids=1,2,3

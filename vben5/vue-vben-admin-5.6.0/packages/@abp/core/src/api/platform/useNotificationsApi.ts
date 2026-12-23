@@ -56,12 +56,14 @@ export function useNotificationsApi() {
 
   function getMyNotificationListApi(
     input?: NotificationInput,
+    silentError = false,
   ): Promise<PagedResultDto<NotificationOutput>> {
     return request<PagedResultDto<NotificationOutput>>(
       '/api/platform/notification/my-notification',
       {
         method: 'GET',
         params: input,
+        silentError,
       },
     );
   }
@@ -80,12 +82,14 @@ export function useNotificationsApi() {
 
   function getSubscriptionListApi(
     input?: NotificationSubscriptionInput,
+    silentError = false,
   ): Promise<PagedResultDto<NotificationSubscriptionOutput>> {
     return request<PagedResultDto<NotificationSubscriptionOutput>>(
       '/api/platform/notification/subscription',
       {
         method: 'GET',
         params: input,
+        silentError,
       },
     );
   }

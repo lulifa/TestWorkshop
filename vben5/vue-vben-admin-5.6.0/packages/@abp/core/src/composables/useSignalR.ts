@@ -63,7 +63,7 @@ export function useSignalR() {
     }
     const connectionBuilder = new HubConnectionBuilder()
       .withUrl(serverUrl, httpOptions)
-      .configureLogging(LogLevel.Warning);
+      .configureLogging(import.meta.env.DEV ? LogLevel.Warning : LogLevel.None);
     if (automaticReconnect && nextRetryDelayInMilliseconds) {
       connectionBuilder.withAutomaticReconnect({
         nextRetryDelayInMilliseconds: () => nextRetryDelayInMilliseconds,

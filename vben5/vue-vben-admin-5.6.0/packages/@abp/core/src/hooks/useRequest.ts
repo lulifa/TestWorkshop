@@ -1,11 +1,11 @@
-import type { AxiosRequestConfig } from 'axios';
+import type { RequestClientConfig } from '@vben/request';
 
 import { requestClient } from '../index';
 
 export function useRequest() {
   const controllers = new Set<AbortController>();
 
-  function request<T>(url: string, config: AxiosRequestConfig): Promise<T> {
+  function request<T>(url: string, config: RequestClientConfig): Promise<T> {
     const controller = new AbortController();
     controllers.add(controller);
 

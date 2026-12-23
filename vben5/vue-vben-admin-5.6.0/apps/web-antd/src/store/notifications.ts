@@ -133,10 +133,13 @@ export const useNotificationStore = defineStore('notification', () => {
     }
     refreshPromise = (async () => {
       try {
-        const unreadResult = await getMyNotificationListApi({
-          isPaged: false,
-          read: false,
-        });
+        const unreadResult = await getMyNotificationListApi(
+          {
+            isPaged: false,
+            read: false,
+          },
+          true,
+        );
         notifications.value = unreadResult.items.map((item) =>
           toNotificationItem(item),
         );
@@ -144,15 +147,18 @@ export const useNotificationStore = defineStore('notification', () => {
           toNotificationItem(item),
         );
         unreadCount.value = unreadResult.totalCount;
-        const broadcastResult = await getSubscriptionListApi({
-          maxResultCount: 20,
-          read: false,
-        });
+        const broadcastResult = await getSubscriptionListApi(
+          {
+            maxResultCount: 20,
+            read: false,
+          },
+          true,
+        );
         broadcasts.value = broadcastResult.items.map((item) =>
           toBroadcastItem(item),
         );
       } catch {
-        // Request errors are handled by the global request interceptor.
+        // Background notification polling is intentionally silent.
       } finally {
         refreshPromise = null;
       }

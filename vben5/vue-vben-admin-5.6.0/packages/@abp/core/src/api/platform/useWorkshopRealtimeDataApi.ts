@@ -10,6 +10,7 @@ export function useWorkshopRealtimeDataApi() {
       '/api/workshop/realtime-data/dashboard',
       {
         method: 'GET',
+        silentError: true,
       },
     );
   }
