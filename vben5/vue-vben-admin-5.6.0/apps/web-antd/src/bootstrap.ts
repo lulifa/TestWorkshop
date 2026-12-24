@@ -3,20 +3,22 @@ import { createApp, watchEffect } from 'vue';
 import { registerAccessDirective } from '@vben/access';
 import { registerLoadingDirective } from '@vben/common-ui/es/loading';
 import { preferences } from '@vben/preferences';
-import { initStores } from '@vben/stores';
+import { initStores, useAccessStore } from '@vben/stores';
 import '@vben/styles';
 import '@vben/styles/antd';
 
+import { userManager } from '@abp/core';
 import { useTitle } from '@vueuse/core';
 
 import { $t, setupI18n } from '#/locales';
-import './styles/index.css';
 
 import { initComponentAdapter } from './adapter/component';
 import { initSetupVbenForm } from './adapter/form';
 import { initRequestClient } from './adapter/request';
 import App from './app.vue';
 import { router } from './router';
+
+import './styles/index.css';
 
 async function bootstrap(namespace: string) {
   // 初始化组件适配器
@@ -47,6 +49,38 @@ async function bootstrap(namespace: string) {
 
   // 配置 pinia-tore
   await initStores(app, { namespace });
+
+  const accessStore = useAccessStore();
+
+  function syncOAuthSession(user: {
+    access_token?: null | string;
+    refresh_token?: null | string;
+    token_type?: null | string;
+  }) {
+    if (!accessStore.accessToken || !user.access_token || !user.token_type) {
+      return;
+    }
+
+    const accessToken = `${user.token_type} ${user.access_token}`;
+    if (accessStore.accessToken !== accessToken) {
+      accessStore.setAccessToken(accessToken);
+    }
+
+    if (user.refresh_token && accessStore.refreshToken !== user.refresh_token) {
+      accessStore.setRefreshToken(user.refresh_token);
+    }
+  }
+
+  userManager.events.addUserLoaded(syncOAuthSession);
+
+  try {
+    const currentUser = await userManager.getUser();
+    if (currentUser) {
+      syncOAuthSession(currentUser);
+    }
+  } catch (error) {
+    console.warn('Failed to restore OIDC session:', error);
+  }
 
   // 国际化 i18n 配置
   await setupI18n(app);
